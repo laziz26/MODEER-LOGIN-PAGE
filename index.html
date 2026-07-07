@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy Login va Ro'yxatdan o'tish</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container" id="mainContainer">
+        
+        <div class="panel-b">
+            <div class="info-content login-info">
+                <h2>Qaytganingizdan xursandmiz!</h2>
+                <p>Ahvolingiz qanday? Saytimizga kiring va qolgan joyidan davom eting.</p>
+                <button class="btn transparent" id="toRegisterBtn">Shaxsiy profilim yo'q</button>
+            </div>
+            <div class="info-content register-info hidden">
+                <h2>Hey! 👋 Salom! ✌️</h2>
+                <p>Ro'yxatdan o'ting va saytimizning barcha imkoniyatlaridan foydalaning.</p>
+                <button class="btn transparent" id="toLoginBtn">Shaxsiy profilim bor</button>
+            </div>
+        </div>
+
+        <div class="panel-a">
+            
+            <form class="form-box login-form" id="loginForm">
+                <h2>Tizimga kirish</h2>
+                <div class="input-box">
+                    <input type="text" required>
+                    <label>Foydalanuvchi nomi</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" required>
+                    <label>Parol</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <div class="remember-forgot">
+                    <label><input type="checkbox"> Eslab qolish</label>
+                    <a href="#">Parolni unutdingizmi?</a>
+                </div>
+                <button type="submit" class="btn">Kirish</button>
+            </form>
+
+            <form class="form-box register-form hidden" id="registerForm">
+                <h2>Ro'yxatdan o'tish</h2>
+                
+                <div class="input-group-row">
+                    <div class="input-box">
+                        <input type="text" required>
+                        <label>To'liq ism familiya</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="date" required placeholder=" ">
+                        <label>Tug'ilgan kun</label>
+                    </div>
+                </div>
+
+                <div class="input-group-row">
+                    <div class="input-box">
+                        <input type="email" required>
+                        <label>Shaxsiy e-mail</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="tel" required>
+                        <label>Telefon raqami</label>
+                    </div>
+                </div>
+
+                <div class="input-group-row">
+                    <div class="input-box">
+                        <input type="text" required>
+                        <label>Yangi login</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" required>
+                        <label>Yangi parol</label>
+                    </div>
+                </div>
+
+                <div class="file-upload-box">
+                    <label for="profile-img" class="file-label">
+                        <i class='bx bx-cloud-upload'></i> Profil rasmini tanlang
+                    </label>
+                    <input type="file" id="profile-img" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn">Ro'yxatdan o'tish</button>
+            </form>
+
+        </div>
+
+        <div class="loader-wrapper" id="loader">
+    <div class="loader"></div>
+    <p>Yuklanmoqda...</p>
+</div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

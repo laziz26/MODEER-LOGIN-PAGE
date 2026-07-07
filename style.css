@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Asosiy konteyner - Flexbox orqali ikki qism yonma-yon turadi */
+.main-container {
+    display: flex;
+    width: 900px;
+    min-height: 580px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    border-radius: 30px;
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* B QISM: INFO PANEL (Dastlab chapda turadi va yorqinroq rangda) */
+.panel-b {
+    flex: 1;
+    background: linear-gradient(135deg, #00eeff, #0072ff);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 0 30px 30px 0; /* O'ng burchaklari aylana */
+    transition: all 0.6s ease-in-out;
+    z-index: 2;
+}
+
+.panel-b h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.panel-b p {
+    font-size: 15px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* A QISM: FORMALAR PANEL (Dastlab o'ngda turadi) */
+.panel-a {
+    flex: 1.2;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 0.6s ease-in-out;
+}
+
+.form-box {
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.form-box h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Input dizaynlari */
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 45px;
+    margin: 25px 0;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    font-size: 15px;
+    color: #fff;
+    padding: 0 45px 0 20px;
+    transition: 0.3s;
+}
+
+.input-box input:focus,
+.input-box input:valid {
+    border-color: #00eeff;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -10px;
+    left: 15px;
+    font-size: 13px;
+    background: #1c3541; 
+    padding: 0 8px;
+    color: #00eeff;
+    border-radius: 5px;
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+}
+
+/* Ro'yxatdan o'tish formasi uchun ikkita ustunli qator */
+.input-group-row {
+    display: flex;
+    gap: 15px;
+}
+.input-group-row .input-box {
+    margin: 12px 0;
+}
+
+/* Rasm yuklash dizayni */
+.file-upload-box {
+    margin: 15px 0;
+    text-align: center;
+}
+.file-upload-box input[type="file"] {
+    display: none;
+}
+.file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+.file-label:hover {
+    border-color: #00eeff;
+    color: #00eeff;
+}
+
+/* Tugmalar (Buttons) */
+.btn {
+    width: 100%;
+    height: 45px;
+    background: #00eeff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 4px 10px rgba(0, 238, 255, 0.3);
+    cursor: pointer;
+    font-size: 16px;
+    color: #102229;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.5);
+    transform: scale(1.02);
+}
+
+.btn.transparent {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: none;
+    margin-top: 10px;
+}
+.btn.transparent:hover {
+    background: #fff;
+    color: #18d5e2dc;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin: -10px 0 20px;
+}
+.remember-forgot label input { accent-color: #00eeff; margin-right: 5px; }
+.remember-forgot a { color: #fff; text-decoration: none; }
+.remember-forgot a:hover { text-decoration: underline; }
+
+.hidden { display: none !important; }
+
+/* ========================================================
+   ALMASHTIRISH EFFEKTI (JavaScript klassi orqali boshqariladi)
+   ======================================================== */
+.main-container.active-register {
+    flex-direction: row-reverse; /* A va B qism o'rnini almashtiradi */
+}
+
+.main-container.active-register .panel-b {
+    border-radius: 30px 0 0 30px; /* Endi chap burchaklari aylana bo'ladi */
+}
+
+/* ========================================================
+   RESPONSIVE: SMARTFON VA PLANSHETLAR UCHUN (MEDIA QUERIES)
+   ======================================================== */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column; /* Ustun shakliga o'tadi */
+        width: 100%;
+        max-width: 450px;
+        min-height: auto;
+    }
+    
+    .main-container.active-register {
+        flex-direction: column; /* Mobil qurilmada teskari aylanmaydi, ustunligicha qoladi */
+    }
+
+    .panel-b {
+        border-radius: 30px 30px 0 0 !important; /* Faqat tepa burchaklar aylana */
+        padding: 30px 20px;
+    }
+
+    .panel-a {
+        padding: 30px 20px;
+    }
+
+    .input-group-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+/* ========================================================
+   LOADING ANIMATSIYASI DIZAYNI
+   ======================================================== */
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85); /* To'q shaffof fon */
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Hamma narsadan ustida turishi uchun */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* Loading oynasi faollashganda */
+.loader-wrapper.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Aylanuvchi doira */
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--primary-color); /* Neon binafsha rang */
+    border-right-color: var(--secondary-color); /* Neon ko'k rang */
+    animation: spin 1s linear infinite;
+}
+
+.loader-wrapper p {
+    color: #fff;
+    margin-top: 15px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
